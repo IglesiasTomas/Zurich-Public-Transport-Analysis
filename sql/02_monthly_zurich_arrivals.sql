@@ -1,4 +1,4 @@
--- Create table of filtered Zurich records.
+-- Create table of filtered Zurich records for September 2026.
 CREATE OR REPLACE TABLE
   `excellent-tide-500319-i2.zurich_transport_data.ISTDATEN_09_2026`
 PARTITION BY betriebstag
