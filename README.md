@@ -16,6 +16,8 @@ The results are presented through two interactive Tableau Public dashboards, pro
 
 **Geographic scope:** Municipality of Zürich, Switzerland
 
+---
+
 ## Dataset & Tools
 
 ### Data Source
@@ -30,6 +32,8 @@ The analysis covers **September 2026** and focuses on public transport stops wit
 
 - **Google BigQuery (SQL):** Used to process, clean, filter, and aggregate the original datasets, calculate punctuality metrics, and prepare analytical tables.
 - **Tableau Public:** Used to build interactive dashboards and visualize punctuality patterns across transport modes, lines, stops, and time periods.
+
+---
 
 ## Data Preparation & Methodology
 
@@ -52,6 +56,8 @@ This status indicates that an actual arrival time was recorded, rather than a pr
 Records with missing scheduled or actual arrival timestamps were also excluded.
 
 After applying these criteria, **5,734,457 valid arrival records** remained for the punctuality analysis, representing approximately **90.25%** of the original dataset.
+
+For the **line-level visualizations**, lines with fewer than three recorded arrivals were excluded to avoid drawing conclusions from extremely small numbers of observations. This filter was applied in Tableau and does not affect the underlying dataset or SQL results.
 
 ### 3. Punctuality Definition
 
@@ -78,6 +84,28 @@ For example, a service belonging to Friday's operational schedule but arriving a
 
 This distinction allows each visualization to reflect the temporal perspective most relevant to its analytical purpose.
 
+---
+
+## Reproducibility
+
+The SQL queries used to prepare and analyze the data are available in the [`sql/`](sql/) directory, organized in the order of the analytical workflow.
+
+The original datasets are not included in this repository due to their size. They can be obtained from **[Open Transport Data Switzerland](https://opentransportdata.swiss/)**.
+
+To reproduce the analysis:
+
+1. **Obtain the source data:** Download the daily operational datasets for September 2026 and the nationwide public transport stops dataset.
+2. **Prepare the data in BigQuery:** Combine the daily operational records and load the resulting dataset into BigQuery, together with the stops reference dataset.
+3. **Execute the data preparation queries:** Run `01_zurich_stops_reference.sql` and `02_monthly_zurich_arrivals.sql` to create the Zürich stops reference table and the filtered monthly dataset.
+4. **Generate the analytical results:** Execute the remaining SQL queries to calculate punctuality metrics across dates, hours, stops, transport modes, and individual lines.
+5. **Visualize the results:** Export the analytical query results and import them into Tableau Public to recreate the dashboards.
+
+The SQL files contain references to the original Google BigQuery project and dataset. These references must be adjusted when running the queries in a different environment.
+
+The repository documents the SQL transformations and analyses, while the initial import and combination of the source files must be performed separately.
+
+---
+
 ## Dashboards
 
 The results of the analysis are presented through two interactive dashboards developed in Tableau Public.
@@ -87,6 +115,7 @@ The results of the analysis are presented through two interactive dashboards dev
 This dashboard provides an overview of public transport punctuality in Zürich during September 2026.
 
 It includes:
+
 - Monthly punctuality KPIs and arrival statistics.
 - Daily punctuality trends throughout the month.
 - A heatmap highlighting punctuality patterns by day of the week and hour.
@@ -100,6 +129,7 @@ It includes:
 This dashboard explores punctuality differences across transport modes, individual lines, and geographic locations.
 
 It includes:
+
 - An interactive map showing punctuality at individual public transport stops.
 - A comparison of punctuality across buses, trams, and trains.
 - A line-level analysis with interactive transport type filters.
@@ -107,6 +137,8 @@ It includes:
 **[View Transport Performance Dashboard on Tableau Public](https://public.tableau.com/app/profile/tomas.iglesias.campa.a/viz/ZrichPublicTransportPunctualitySeptember2026/Dashboard2)**
 
 ![Transport Performance](images/transport_performance.png)
+
+---
 
 ## Key Findings
 
@@ -157,6 +189,8 @@ Several areas farther from the city center showed concentrations of stops with l
 A particularly notable pattern was observed in **Witikon**, where a considerable number of stops recorded punctuality substantially below the citywide average of **89.47%**.
 
 This concentration highlights a geographic disparity in service reliability within the analyzed network.
+
+---
 
 ## Limitations
 
