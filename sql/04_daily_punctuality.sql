@@ -13,21 +13,14 @@ timing_table AS(
   SELECT *,
   (CASE
     WHEN delay_seconds <= 180 THEN "IN TIME"
-   ELSE "LATE"
-    END
-   ) AS timing
+    ELSE "LATE"
+    END) AS timing
   FROM delayed_table)
 SELECT
   betriebstag,
   COUNT(*) AS total_arrivals,
-  ROUND(
-    COUNTIF(timing = "IN TIME") / COUNT(*) * 100,
-    2
-  ) AS percentage_INTIME,
-  ROUND(
-    COUNTIF(timing = "LATE") / COUNT(*) * 100,
-    2
-  ) AS percentage_LATE,
+  ROUND(COUNTIF(timing = "IN TIME") / COUNT(*) * 100,2) AS percentage_INTIME,
+  ROUND(COUNTIF(timing = "LATE") / COUNT(*) * 100,2) AS percentage_LATE,
   ROUND(AVG(delay_seconds), 2) AS avg_delay_seconds,
   APPROX_QUANTILES(delay_seconds, 100)[OFFSET(50)] AS median_delay_seconds
 FROM timing_table
